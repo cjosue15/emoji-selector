@@ -1,0 +1,40 @@
+.trigger {
+  height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .symbol {
+    margin-right: 4px;
+  }
+}
+
+.panel {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 40px);
+
+    .emoji-item {
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 4px;
+
+      &:hover,
+      &.selected {
+        background-color: rgb(157, 209, 253);
+      }
+    }
+  }
+}

@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { EmojiSelector } from './components/emoji-selector';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [MatFormFieldModule, EmojiSelector, ReactiveFormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('emoji-selector');
+  control = new FormControl(null, Validators.required);
+
+  constructor() {
+    this.control.valueChanges.subscribe((value) => console.log(value));
+  }
 }

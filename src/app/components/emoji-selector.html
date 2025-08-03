@@ -1,0 +1,31 @@
+<div cdk-overlay-origin class="trigger" #fallbackOrigin (click)="open()">
+  @if (value) {
+    <span class="symbol">{{ value.symbol }}</span>
+    <span class="name">{{ value.name }}</span>
+  }
+</div>
+
+<ng-template
+  cdk-connected-overlay
+  cdkConnectedOverlayLockPosition
+  cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  [cdkConnectedOverlayOpen]="panelOpen()"
+  [cdkConnectedOverlayOrigin]="overlayOrigin || fallbackOrigin"
+  (backdropClick)="close()"
+  (detach)="close()"
+>
+  <div class="panel">
+    <ul class="panel-container">
+      @for (emoji of emojis(); track emoji.name) {
+        <li
+          class="emoji-item"
+          (click)="selectEmoji(emoji)"
+          [class.selected]="isSelected(emoji)"
+        >
+          <span>{{ emoji.symbol }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</ng-template>
